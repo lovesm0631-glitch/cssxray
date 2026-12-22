@@ -1,4 +1,18 @@
-# CSS X-Ray Pro — Gumroad 상품 메모 (상품 등록 전)
+# CSS X-Ray Pro — Gumroad 상품 (발행 완료 · 2026-12-22)
+
+| 항목 | 값 |
+|---|---|
+| 상품명 | **CSS X-Ray Pro — Lifetime** |
+| 구매 URL | https://hongsam0.gumroad.com/l/cssxray-pro (HTTP 200) |
+| 가격 | **$9** 일회성(평생) · 구독 아님 |
+| `GUMROAD_PRODUCT_ID` | `l4wVMVnDY36I4VV1X1NTyQ==` (내부 편집 `/products/ehjton/edit`) |
+| 상태 | Published · 라이선스 키 활성(좌석 수 스위치 꺼짐) |
+| 카테고리 / 태그 | Software Development > Web Development · CLI tool · TypeScript · Commercial · Includes source code / `css`, `unused-css`, `purgecss`, `tailwindcss`, `developer-tools`, `cli`, `github-action`, `web-performance` |
+| 미디어 | `cover-1280x720.png`(1280×720), `thumb-600x600.png`(600×600) 업로드 |
+| 구매자 파일 | `delivery/CSSXRay-Pro-시작안내.txt` (TXT 5.5 KB) + License key 블록 |
+| 앱 | https://cssxray.vercel.app · GitHub https://github.com/lovesm0631-glitch/cssxray · npm `cssxray`(미배포, 로그인 없음) |
+
+---
 
 - 상품 URL(예정): `https://hongsam0.gumroad.com/l/cssxray-pro`
 - 가격: **$9 일회성(평생)** · 구독 아님

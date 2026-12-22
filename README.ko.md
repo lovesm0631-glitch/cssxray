@@ -195,7 +195,7 @@ jobs:
 npm install               # postcss, postcss-selector-parser, diff, playwright-core, pngjs (+ esbuild, typescript)
 npm run build             # lib/ (npm core + CLI) + dist/ (정적 14페이지, assets, API 함수)
 npm test                  # build + 코어 단위·회귀 114 + Pro/라이선스/CLI 헬퍼 78 + SEO 24
-npm run test:cli          # tests/fixtures/site 대상 실제 CLI 12회 (헤드리스 Chromium)
+npm run test:cli          # tests/fixtures/site 대상 실제 CLI 13회 (헤드리스 Chromium)
 npm run e2e               # Playwright E2E: 데스크톱 1440 + 모바일 390, 131검사, 스크린샷 test-out/e2e/
 npx tsc --noEmit          # TypeScript 검사
 python3 tools/make-og.py  # src/og.png, og-en.png, favicon.ico 재생성

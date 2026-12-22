@@ -207,7 +207,7 @@ No account, no subscription. Gumroad handles the payment; the key is verified by
 npm install               # postcss, postcss-selector-parser, diff, playwright-core, pngjs (+ esbuild, typescript)
 npm run build             # lib/ (npm core + CLI) + dist/ (14 static pages, assets, API function)
 npm test                  # build + 114 core unit/regression tests + 78 Pro/license/CLI-helper tests + 24 SEO tests
-npm run test:cli          # 12 real CLI runs against tests/fixtures/site (headless Chromium)
+npm run test:cli          # 13 real CLI runs against tests/fixtures/site (headless Chromium)
 npm run e2e               # Playwright E2E: desktop 1440 + mobile 390, 131 checks, screenshots in test-out/e2e/
 npx tsc --noEmit          # TypeScript check
 python3 tools/make-og.py  # regenerate src/og.png, og-en.png, favicon.ico
