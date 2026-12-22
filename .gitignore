@@ -1,0 +1,10 @@
+node_modules/
+lib/
+dist/
+test-out/
+cssxray-out/
+*.log
+.DS_Store
+playwright-report/
+.env*.local
+.vercel/

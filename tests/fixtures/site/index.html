@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fixture legacy site</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="/">Fixture</a>
+  <nav class="nav" aria-label="Main">
+    <a class="nav-link" href="/about.html">About</a>
+    <a class="nav-link" href="#faq">FAQ</a>
+  </nav>
+  <button class="btn btn-primary" type="button" aria-expanded="false">Menu</button>
+</header>
+<main>
+  <section class="hero">
+    <h1 class="hero-title">Hello fixture</h1>
+    <p class="lead">Static page for the CSS X-Ray CLI test.</p>
+    <details class="faq" id="faq">
+      <summary class="faq-q">Question</summary>
+      <p class="faq-a">Answer</p>
+    </details>
+    <span class="badge badge-ok">OK</span>
+  </section>
+</main>
+<script>
+  function badgeFor(k) { return 'badge badge-' + k; }
+  function stateFor(s) { return `is-${s}`; }
+</script>
+</body>
+</html>

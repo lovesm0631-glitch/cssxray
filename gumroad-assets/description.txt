@@ -1,0 +1,49 @@
+X-ray your CSS in a real browser.
+
+Try it free (no sign-up, nothing uploaded): https://cssxray.vercel.app
+
+PurgeCSS reads your text. CSS X-Ray opens the page in a real browser and checks.
+
+CSS X-Ray renders your HTML + CSS in a sandboxed frame at 1920 / 768 / 375 px, explores native states (details, checkboxes, :target, focus, scroll — and with the CLI, real JavaScript and real hover), and grades every rule:
+
+- Verified unused — 0 matches everywhere, no class/id/attribute token in DOM or source, no pseudo/print/prefers-*/@supports condition. The only thing that gets deleted.
+- Review — dynamic class patterns (badge-${kind}), state pseudo-classes, pseudo-elements, print and conditional blocks, names found in source, unused @keyframes / @font-face. Kept by default.
+- Used — matched, referenced, :root, or safelisted.
+
+FREE (MIT CLI + LOCAL WEB APP)
+
+- Browser app with 0 uploads, a built-in legacy sample, 3 viewports, state sweep, evidence per rule
+- Cleaned CSS, .diff, .cssxray.json safelist, JSON result, self-contained HTML report — no watermark
+- npx cssxray ./dist for one page (local Chromium via playwright-core, real JS + hover)
+- No account, no analytics, no tracking
+
+PRO — $9 ONCE (LIFETIME, NO SUBSCRIPTION)
+
+- Multi-page crawl — browser app (every HTML page you loaded) and CLI --pages N (same-origin links), evidence merged across pages
+- Tailwind ↔ CSS bridge — kept CSS rules → Tailwind v4 utility suggestions (arbitrary value p-[17px] and arbitrary property [gap:14px] fallbacks so nothing is dropped), and Tailwind class strings / HTML → plain CSS
+- Render guard — re-applies the cleaned CSS in the frame and compares the computed style of every element across the three viewports; if anything changes, every deletion is downgraded to Review
+- CLI --pixel-guard — before/after PNG screenshots per viewport compared pixel by pixel; failures downgrade deletions
+- PDF report — opens the branded report in a print view (save as PDF)
+- CI output — SARIF 2.1.0 for GitHub code scanning, --fail-on unused-percent:50 style gates, GitHub Action + workflow example
+- Commercial use, one seat
+
+HOW ACTIVATION WORKS
+
+1. Buy here → Gumroad emails you a license key.
+2. Open https://cssxray.vercel.app/ko/pro (or /pro), paste the key, press Activate.
+3. The key is verified with Gumroad through the site's fail-closed endpoint and kept in an http-only cookie for one year. Your HTML/CSS never leaves your browser.
+4. In the CLI, pass the key with --license or CSSXRAY_LICENSE and set CSSXRAY_GUMROAD_PRODUCT_ID to the product id.
+5. Another browser? Activate again with the same key.
+
+GOOD TO KNOW / HONEST LIMITS
+
+- The browser preview blocks scripts. JS-driven states are opened by the CLI; in the browser, classes named in the source stay in Review.
+- Unreferenced @keyframes / @font-face / @property are kept unless you opt in (--prune-at-rules).
+- Not for brand-new Tailwind v4 projects — Tailwind already purges those.
+- "Verified unused" is an assistant, not a guarantee: check staging, use the render guard or --pixel-guard.
+
+REFUNDS
+
+If Pro does not do what this page says, reply to your Gumroad receipt within 14 days for a full refund.
+
+Questions: hongsam0631@gmail.com

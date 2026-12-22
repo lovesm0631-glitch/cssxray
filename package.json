@@ -1,0 +1,61 @@
+{
+  "name": "cssxray",
+  "version": "0.1.0",
+  "description": "CSS X-Ray — open your page in a real browser, find the CSS rules you can actually delete (with evidence), review the rest, and ship a cleaned stylesheet. Before you purge, X-ray.",
+  "type": "module",
+  "license": "MIT",
+  "keywords": [
+    "css",
+    "unused-css",
+    "purgecss",
+    "tailwindcss",
+    "css-coverage",
+    "dead-css",
+    "developer-tools",
+    "cli"
+  ],
+  "homepage": "https://cssxray.vercel.app",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lovesm0631-glitch/cssxray.git"
+  },
+  "bin": {
+    "cssxray": "./lib/cli/index.js"
+  },
+  "main": "./lib/core/index.js",
+  "exports": {
+    ".": "./lib/core/index.js"
+  },
+  "files": [
+    "lib",
+    "LICENSE",
+    "README.md",
+    "README.ko.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "prepare": "node scripts/build-lib.mjs",
+    "build": "node build.mjs",
+    "test": "node build.mjs && node --test tests/unit.test.mjs && node --test tests/pro.test.mjs && node --test tests/seo.test.mjs",
+    "test:cli": "node --test tests/cli.test.mjs",
+    "serve": "node tests/dev-server.mjs",
+    "e2e": "bash tests/run-local.sh tests/e2e.py",
+    "images": "python3 tools/make-og.py",
+    "test:all": "npm test && npm run test:cli",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "diff": "8.0.2",
+    "playwright-core": "1.66.1",
+    "pngjs": "7.0.0",
+    "postcss": "8.5.6",
+    "postcss-selector-parser": "7.1.1"
+  },
+  "devDependencies": {
+    "@types/node": "22.10.2",
+    "esbuild": "0.24.2",
+    "typescript": "5.7.2"
+  }
+}

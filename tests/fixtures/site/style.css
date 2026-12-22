@@ -1,0 +1,32 @@
+/* Fixture legacy theme (CLI test) */
+:root { --brand: #0f6b5c; --line: #dde5e3; }
+.site-header { display: flex; align-items: center; gap: 16px; padding: 12px 20px; border-bottom: 1px solid var(--line); }
+.brand { font-weight: 700; color: var(--brand); text-decoration: none; }
+.nav { display: flex; gap: 8px; }
+.nav-link { color: #14211f; text-decoration: none; }
+.nav-link:hover { text-decoration: underline; }
+.btn { display: inline-flex; padding: 8px 14px; border-radius: 8px; border: 1px solid transparent; }
+.btn-primary { background: var(--brand); color: #fff; }
+.hero { padding: 48px 20px; }
+.hero-title { font-size: 36px; margin: 0 0 10px; }
+.lead { color: #5c6b68; }
+.faq { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; }
+.faq-q { font-weight: 600; cursor: pointer; }
+.faq-a { margin: 6px 0 0; }
+.badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px; }
+.badge-ok { background: #e3f5ec; color: #0d6b3f; }
+.badge-info { background: #e6f0ff; color: #1d4ed8; }
+.is-active { outline: 2px solid var(--brand); }
+.menu:hover { opacity: .8; }
+.page-about { max-width: 720px; margin: 0 auto; padding: 32px 20px; }
+.about-intro { font-size: 28px; }
+.second-page { border-bottom: 1px solid var(--line); }
+/* legacy leftovers */
+.legacy-removed { padding: 18px; background: #222; color: #fff; }
+.old-banner { min-height: 300px; background: #eee; }
+.old-banner .headline { font-size: 48px; }
+.ghost-grid { display: grid; grid-template-columns: 1fr 1fr; }
+#old-dialog { display: none; }
+.old-btn { background: #ff5a1f; color: #fff; }
+@keyframes unused-spin { to { transform: rotate(360deg); } }
+@media print { .no-print { display: none; } }

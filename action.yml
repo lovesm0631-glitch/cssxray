@@ -1,0 +1,76 @@
+name: 'CSS X-Ray'
+description: 'Find truly unused CSS in a real browser (Verified unused / Review / Used), write cleaned CSS + SARIF, and gate CI on unused CSS.'
+branding:
+  icon: 'eye'
+  color: 'blue'
+
+inputs:
+  target:
+    description: 'Directory, HTML file or URL to analyze (default: .)'
+    required: false
+    default: '.'
+  css:
+    description: 'Explicit stylesheet path (optional)'
+    required: false
+    default: ''
+  out:
+    description: 'Output directory'
+    required: false
+    default: 'cssxray-out'
+  safelist:
+    description: 'Path to a .cssxray.json safelist (optional)'
+    required: false
+    default: ''
+  fail-on:
+    description: 'CI gate, e.g. "unused-percent:50" or "unused-rules:0" (Pro)'
+    required: false
+    default: ''
+  pages:
+    description: 'Crawl up to N same-origin pages (Pro, default 1)'
+    required: false
+    default: '1'
+  pixel-guard:
+    description: 'Compare before/after screenshots per viewport; downgrade all deletions if pixels change (Pro)'
+    required: false
+    default: 'false'
+  format:
+    description: 'Output format: html | json | sarif'
+    required: false
+    default: 'html'
+  license:
+    description: 'CSS X-Ray Pro license key (store it as a secret: CSSXRAY_LICENSE)'
+    required: false
+    default: ''
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Set up Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: 20
+    - name: Install Chromium for Playwright
+      shell: bash
+      run: npx --yes playwright@1.66.1 install chromium
+    - name: Install CSS X-Ray
+      shell: bash
+      run: npm install --no-save cssxray@latest
+    - name: Run CSS X-Ray
+      shell: bash
+      env:
+        CSSXRAY_LICENSE: ${{ inputs.license }}
+      run: |
+        ARGS=("${{ inputs.target }}" --out "${{ inputs.out }}" --format "${{ inputs.format }}")
+        if [ -n "${{ inputs.css }}" ]; then ARGS+=(--css "${{ inputs.css }}"); fi
+        if [ -n "${{ inputs.safelist }}" ]; then ARGS+=(--safelist "${{ inputs.safelist }}"); fi
+        if [ -n "${{ inputs.fail-on }}" ]; then ARGS+=(--fail-on "${{ inputs.fail-on }}"); fi
+        if [ "${{ inputs.pages }}" != "1" ]; then ARGS+=(--pages "${{ inputs.pages }}"); fi
+        if [ "${{ inputs.pixel-guard }}" = "true" ]; then ARGS+=(--pixel-guard); fi
+        npx --yes cssxray "${ARGS[@]}"
+    - name: Upload report
+      if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: cssxray-report
+        path: ${{ inputs.out }}
+        if-no-files-found: ignore
