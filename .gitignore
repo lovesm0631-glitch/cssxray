@@ -8,3 +8,7 @@ cssxray-out/
 playwright-report/
 .env*.local
 .vercel/
+# Internal working docs and paid/sales delivery assets — kept locally, never published
+AUDIT-100.md
+delivery/
+gumroad-assets/

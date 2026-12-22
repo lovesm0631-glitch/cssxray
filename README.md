@@ -224,7 +224,7 @@ tests/       unit.test.mjs · pro.test.mjs · seo.test.mjs · cli.test.mjs · e2
 build.mjs    static build (pages, guides, OG, sitemap, vercel.json, API)
 ```
 
-See [`AUDIT-100.md`](./AUDIT-100.md) for the 100-perspective audit and the defect ledger, and [`README.ko.md`](./README.ko.md) for Korean.
+See [`README.ko.md`](./README.ko.md) for the Korean README.
 
 ## License
 

@@ -203,7 +203,7 @@ python3 tools/make-og.py  # src/og.png, og-en.png, favicon.ico 재생성
 
 Node 20+와 Playwright용 Chromium이 필요합니다(`npx playwright install chromium` 또는 `CSSXRAY_CHROME=…`).
 
-100인 감사와 결함 대장은 [`AUDIT-100.md`](./AUDIT-100.md), 영문 문서는 [`README.md`](./README.md)를 보세요.
+영문 문서는 [`README.md`](./README.md)를 보세요.
 
 ## 라이선스
 
