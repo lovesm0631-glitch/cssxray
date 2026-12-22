@@ -822,6 +822,17 @@ export async function main(argv: string[] = process.argv.slice(2)): Promise<numb
   }
 }
 
-if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(fileURLToPath(import.meta.url))) {
+function isMainEntry(): boolean {
+  if (!process.argv[1]) return false;
+  const self = fileURLToPath(import.meta.url);
+  try {
+    // npx / node_modules/.bin/cssxray runs through a symlink: compare real paths so the CLI still starts.
+    return fs.realpathSync(process.argv[1]) === fs.realpathSync(self);
+  } catch {
+    return path.resolve(process.argv[1]) === path.resolve(self);
+  }
+}
+
+if (isMainEntry()) {
   main().then((code) => process.exit(code));
 }

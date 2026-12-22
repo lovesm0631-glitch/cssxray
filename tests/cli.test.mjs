@@ -43,6 +43,21 @@ test('CLI: --help prints usage and exits 0', async () => {
   assert.ok(r.stdout.includes('--pixel-guard'));
 });
 
+test('CLI: invoked through a bin symlink (npx cssxray / .bin/cssxray) still runs', async () => {
+  const binDir = path.join(TMP, 'bin');
+  fs.mkdirSync(binDir, { recursive: true });
+  const link = path.join(binDir, 'cssxray');
+  try { fs.unlinkSync(link); } catch {}
+  fs.symlinkSync(CLI, link);
+  const r = await new Promise((resolve) => {
+    execFile(link, ['--help'], { cwd: ROOT, env: baseEnv(), timeout: 60000 }, (err, stdout, stderr) => {
+      resolve({ code: err ? 1 : 0, stdout: String(stdout), stderr: String(stderr) });
+    });
+  });
+  assert.equal(r.code, 0);
+  assert.ok(r.stdout.includes('Usage'), `expected usage text, got: ${r.stdout}${r.stderr}`);
+});
+
 test('CLI: --version prints the version', async () => {
   const r = await runCli(['--version']);
   assert.equal(r.code, 0);
