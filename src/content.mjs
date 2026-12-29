@@ -250,7 +250,7 @@ export const UI = {
       lead: 'CSS X-Ray analyzes your HTML and CSS inside your browser only — no uploads, no account, and no tracking scripts. Here is exactly what happens to your data.',
       sections: [
         ['What the browser app does with your files', 'When you drop or paste HTML and CSS, the text is read with the browser FileReader API and rendered inside a sandboxed iframe (sandbox="allow-same-origin", scripts blocked, Content-Security-Policy default-src \'none\'). Analysis runs in the tab. Nothing is sent to a server, there is no account, and no analytics or tracking script is loaded.'],
-        ['What the CLI does', 'npx cssxray runs on your machine. It opens your local files or URL with a local Chromium via Playwright, explores states there, and writes the report, cleaned CSS, diff and safelist into ./cssxray-out. The only network request the CLI makes on its own is the optional Gumroad license check when a Pro flag is used.'],
+        ['What the CLI does', 'The CLI (`npx --yes github:lovesm0631-glitch/cssxray`) runs on your machine. It opens your local files or URL with a local Chromium via Playwright, explores states there, and writes the report, cleaned CSS, diff and safelist into ./cssxray-out. The only network request the CLI makes on its own is the optional Gumroad license check when a Pro flag is used.'],
         ['Pro activation', 'When you activate a license key, the key is sent to /api/verify-license on this site, which forwards it to Gumroad’s /v2/licenses/verify endpoint. A valid key sets an http-only, SameSite=Lax cookie holding only your Gumroad purchase e-mail and purchase id — never the key, never a file.'],
         ['What is stored', 'In your browser: the Pro cookie (if you activated) and nothing else — files are not persisted. On the site server: no user content. Gumroad stores your purchase as its own merchant of record.'],
         ['Contact', 'hongsam0631@gmail.com'],
@@ -289,7 +289,7 @@ export const UI = {
       faq: [
         ['Is my HTML or CSS uploaded anywhere?', 'No. The browser app never sends your files anywhere: the page is rendered in a sandboxed iframe with a Content-Security-Policy that blocks network access (default-src \'none\'). There is no account, no server-side processing, no analytics.'],
         ['How is this different from PurgeCSS?', 'PurgeCSS scans source text and deletes any selector whose class name it cannot find, so classes built at runtime (`btn-${size}`) get removed and layouts break. CSS X-Ray opens the page in a real browser, checks the live DOM and the source, and keeps everything uncertain in Review. It also gives you evidence per rule, cleaned CSS, a diff, a safelist and a self-contained report.'],
-        ['Does it work for Bootstrap, WordPress and jQuery sites?', 'Yes — that is the target. Pick the rendered HTML and your theme CSS, or run `npx cssxray ./dist`.'],
+        ['Does it work for Bootstrap, WordPress and jQuery sites?', 'Yes — that is the target. Pick the rendered HTML and your theme CSS, or run `npx --yes github:lovesm0631-glitch/cssxray ./dist`.'],
         ['Why does it say it is not for Tailwind v4 projects?', 'Tailwind v4 only generates the utilities you use, so there is nothing to purge. CSS X-Ray is for hand-written CSS, legacy themes, and for moving that CSS to Tailwind (Pro bridge).'],
         ['Will it really delete nothing that is still used?', 'The default only proposes deleting Verified-unused rules: 0 matches across every explored viewport and state, no class/id/attribute token in DOM or source, no pseudo, print, prefers-* or conditional context. Everything else stays. Still verify on staging — it is an assistant, not a guarantee.'],
         ['Can I use it in CI?', 'Yes. The Pro CLI writes SARIF for GitHub code scanning, takes --fail-on unused-percent:50 style gates, and --pixel-guard compares before/after screenshots. See the README for the GitHub Action example.'],
@@ -516,7 +516,7 @@ export const UI = {
       lead: 'CSS X-Ray는 HTML·CSS 파일을 서버로 보내지 않고 브라우저 안에서만 분석합니다. 계정도, 추적 스크립트도, 업로드도 없습니다.',
       sections: [
         ['브라우저 앱이 파일로 하는 일', 'HTML과 CSS를 끌어다 놓거나 붙여넣으면 브라우저 FileReader API로 텍스트를 읽고 샌드박스 iframe(sandbox="allow-same-origin", 스크립트 차단, Content-Security-Policy default-src \'none\')에 렌더링합니다. 분석은 탭 안에서만 돌아가요. 서버로 가는 것은 없고, 계정도 분석·추적 스크립트도 없습니다.'],
-        ['CLI가 하는 일', 'npx cssxray는 내 컴퓨터에서 실행됩니다. 로컬 Chromium(Playwright)으로 로컬 파일이나 URL을 열어 상태를 탐색하고, 리포트·정리 CSS·diff·safelist를 ./cssxray-out에 씁니다. CLI가 스스로 하는 유일한 네트워크 요청은 Pro 플래그를 쓸 때의 선택적 Gumroad 라이선스 확인뿐이에요.'],
+        ['CLI가 하는 일', 'CLI(`npx --yes github:lovesm0631-glitch/cssxray`)는 내 컴퓨터에서 실행됩니다. 로컬 Chromium(Playwright)으로 로컬 파일이나 URL을 열어 상태를 탐색하고, 리포트·정리 CSS·diff·safelist를 ./cssxray-out에 씁니다. CLI가 스스로 하는 유일한 네트워크 요청은 Pro 플래그를 쓸 때의 선택적 Gumroad 라이선스 확인뿐이에요.'],
         ['Pro 활성화', '라이선스 키로 활성화하면 키만 이 사이트의 /api/verify-license로 보내고, 이 엔드포인트가 Gumroad /v2/licenses/verify로 넘깁니다. 유효한 키는 Gumroad 구매 이메일과 구매 id만 담은 http-only SameSite=Lax 쿠키를 설정해요 — 키도, 파일도 담지 않습니다.'],
         ['저장되는 것', '브라우저에는 Pro 쿠키(활성화한 경우)만 있고 파일은 저장하지 않아요. 사이트 서버에는 어떤 사용자 콘텐츠도 없습니다. 결제 기록은 판매자 Gumroad가 보관합니다.'],
         ['문의', 'hongsam0631@gmail.com'],
@@ -555,7 +555,7 @@ export const UI = {
       faq: [
         ['HTML·CSS가 어디로 업로드되나요?', '아니요, 어디로도 가지 않아요. 브라우저 앱은 파일을 전송하지 않고, 페이지를 샌드박스 iframe에 렌더링하며 Content-Security-Policy(default-src \'none\')로 네트워크를 막습니다. 계정·서버 처리·분석 도구가 모두 없어요.'],
         ['PurgeCSS와 무엇이 다른가요?', 'PurgeCSS는 소스 텍스트에서 클래스 이름을 못 찾으면 지워서, 런타임에 만드는 클래스(`btn-${size}`)까지 없애 레이아웃이 깨질 수 있어요. CSS X-Ray는 실제 브라우저로 페이지를 열어 DOM과 소스를 함께 보고, 불확실한 것은 모두 Review로 남깁니다. 규칙별 근거, 정리 CSS, diff, safelist, 자체 완결 리포트도 함께 줍니다.'],
-        ['부트스트랩·워드프레스·jQuery 사이트에도 되나요?', '네, 그게 타깃이에요. 렌더된 HTML과 테마 CSS를 넣거나 `npx cssxray ./dist`를 실행하세요.'],
+        ['부트스트랩·워드프레스·jQuery 사이트에도 되나요?', '네, 그게 타깃이에요. 렌더된 HTML과 테마 CSS를 넣거나 `npx --yes github:lovesm0631-glitch/cssxray ./dist`를 실행하세요.'],
         ['왜 Tailwind v4 프로젝트용이 아니라고 하나요?', 'Tailwind v4는 쓰는 유틸리티만 생성하므로 지울 것이 없어요. CSS X-Ray는 직접 쓴 CSS·레거시 테마, 그리고 그 CSS를 Tailwind로 옮길 때(Pro 브리지)를 위한 도구입니다.'],
         ['정말 쓰는 CSS는 안 지우나요?', '기본값은 Verified unused만 삭제 제안이에요. 탐색한 모든 뷰포트·상태에서 0회 매칭, DOM·소스에 클래스·id·속성 토큰 없음, 의사·print·prefers-*·조건부 컨텍스트 없음일 때만입니다. 나머지는 모두 유지돼요. 그래도 스테이징에서 확인하세요 — 도우미일 뿐 보장이 아닙니다.'],
         ['CI에서 쓸 수 있나요?', '네. Pro CLI는 GitHub 코드 스캔용 SARIF를 쓰고, `--fail-on unused-percent:50` 같은 게이트와 전후 스크린샷을 비교하는 `--pixel-guard`를 지원해요. README의 GitHub Action 예시를 보세요.'],

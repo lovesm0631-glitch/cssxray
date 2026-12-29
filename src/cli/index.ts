@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// CSS X-Ray CLI — `npx cssxray ./dist` or `npx cssxray http://localhost:3000`
+// CSS X-Ray CLI — `npx --yes github:lovesm0631-glitch/cssxray ./dist` or `npx --yes github:lovesm0631-glitch/cssxray http://localhost:3000`
 // Single page (free) + multi-page crawl, pixel guard, Tailwind bridge, SARIF & --fail-on gates (Pro).
 import fs from 'node:fs';
 import path from 'node:path';
@@ -144,7 +144,8 @@ export function parseCliArgs(argv: string[]): CliArgs {
 const HELP = `CSS X-Ray ${VERSION} — Before you purge, X-ray.
 
 Usage
-  npx cssxray <dir | file.html | URL> [options]
+  npx --yes github:lovesm0631-glitch/cssxray <dir | file.html | URL> [options]
+  In a cloned repo (after npm install): npx cssxray <dir | file.html | URL> [options]
 
 Options
   --css <file>            Explicit stylesheet (repeatable). Default: <style> and <link rel=stylesheet> on the page
@@ -540,7 +541,7 @@ export async function runCli(argv: string[], log: (s: string) => void = console.
     return { exitCode: 0 };
   }
   if (!args.target) {
-    throw new Error('No target given. Usage: npx cssxray <dir | file.html | URL> [options]  (see --help)');
+    throw new Error('No target given. Usage: npx --yes github:lovesm0631-glitch/cssxray <dir | file.html | URL> [options]  (see --help)');
   }
 
   // Pro feature gating
@@ -826,7 +827,7 @@ function isMainEntry(): boolean {
   if (!process.argv[1]) return false;
   const self = fileURLToPath(import.meta.url);
   try {
-    // npx / node_modules/.bin/cssxray runs through a symlink: compare real paths so the CLI still starts.
+    // node_modules/.bin/cssxray (npm bin symlink) runs through a symlink: compare real paths so the CLI still starts.
     return fs.realpathSync(process.argv[1]) === fs.realpathSync(self);
   } catch {
     return path.resolve(process.argv[1]) === path.resolve(self);

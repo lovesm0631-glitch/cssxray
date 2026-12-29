@@ -36,7 +36,7 @@ TEXT = {
         "title2": "실제 브라우저로 켜 보고.",
         "sub1": "HTML + CSS를 샌드박스에서 3개 뷰포트·상태로 탐색해",
         "sub2": "근거와 함께 Verified unused / Review / Used로 나눕니다.",
-        "sub3": "업로드 0바이트 · 이 탭에서 실행 · npx cssxray CLI.",
+        "sub3": "업로드 0바이트 · 이 탭에서 실행 · CLI는 GitHub에서 바로 실행.",
         "chips": ["업로드 0바이트", "3개 뷰포트 · 상태 탐색", "무료 · Pro $9 한 번"],
         "proof": "내장 레거시 샘플 실행 결과",
         "before": "정리 전 7.1 KB",
@@ -51,7 +51,7 @@ TEXT = {
         "title2": "actually delete.",
         "sub1": "Render HTML + CSS in a sandboxed frame, explore 3 viewports +",
         "sub2": "states — every rule graded Verified unused, Review or Used.",
-        "sub3": "0 uploads · runs in this tab · npx cssxray CLI.",
+        "sub3": "0 uploads · runs in this tab · CLI runs straight from GitHub.",
         "chips": ["0 uploads", "3 viewports · state sweep", "Free · Pro $9 once"],
         "proof": "Built-in legacy sample run",
         "before": "Before 7.1 KB",
@@ -150,7 +150,7 @@ def make(lang, scale=1):
     text_w(d, (cx0 + S(24), cy0 + S(352)), T["bottom"], font(13 * scale), MUTED)
 
     # bottom line
-    text_w(d, (S(64), S(566)), "cssxray.vercel.app  ·  npx cssxray  ·  github.com/lovesm0631-glitch/cssxray", font(16 * scale), MUTED)
+    text_w(d, (S(64), S(566)), "cssxray.vercel.app  ·  github.com/lovesm0631-glitch/cssxray", font(16 * scale), MUTED)
 
     return img
 

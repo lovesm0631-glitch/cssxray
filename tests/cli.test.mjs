@@ -43,7 +43,7 @@ test('CLI: --help prints usage and exits 0', async () => {
   assert.ok(r.stdout.includes('--pixel-guard'));
 });
 
-test('CLI: invoked through a bin symlink (npx cssxray / .bin/cssxray) still runs', async () => {
+test('CLI: invoked through a bin symlink (.bin/cssxray) still runs', async () => {
   const binDir = path.join(TMP, 'bin');
   fs.mkdirSync(binDir, { recursive: true });
   const link = path.join(binDir, 'cssxray');

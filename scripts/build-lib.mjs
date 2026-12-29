@@ -1,6 +1,6 @@
 // Builds the npm library + CLI bundles into lib/ (ESM).
 //   lib/core/index.js   — core engine (browser-safe, bundled postcss + selector parser)
-//   lib/cli/index.js    — `npx cssxray` CLI (playwright-core + pngjs stay external)
+//   lib/cli/index.js    — CLI, run via `npx --yes github:lovesm0631-glitch/cssxray` (playwright-core + pngjs stay external)
 import { build } from 'esbuild';
 import fs from 'node:fs';
 import path from 'node:path';
