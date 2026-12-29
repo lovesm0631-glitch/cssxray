@@ -54,7 +54,7 @@ runs:
       run: npx --yes playwright@1.66.1 install chromium
     - name: Install CSS X-Ray
       shell: bash
-      run: npm install --no-save cssxray@latest
+      run: npm install --no-save github:lovesm0631-glitch/cssxray
     - name: Run CSS X-Ray
       shell: bash
       env:
@@ -66,7 +66,7 @@ runs:
         if [ -n "${{ inputs.fail-on }}" ]; then ARGS+=(--fail-on "${{ inputs.fail-on }}"); fi
         if [ "${{ inputs.pages }}" != "1" ]; then ARGS+=(--pages "${{ inputs.pages }}"); fi
         if [ "${{ inputs.pixel-guard }}" = "true" ]; then ARGS+=(--pixel-guard); fi
-        npx --yes cssxray "${ARGS[@]}"
+        ./node_modules/.bin/cssxray "${ARGS[@]}"
     - name: Upload report
       if: always()
       uses: actions/upload-artifact@v4

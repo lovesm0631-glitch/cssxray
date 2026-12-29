@@ -7,7 +7,7 @@ CSS X-Ray는 웹페이지를 **실제 브라우저로 열어** 3개 뷰포트와
 > PurgeCSS는 글자를 보고 못 찾은 선택자를 지웁니다. CSS X-Ray는 페이지를 렌더링해서 살아 있는 DOM·소스·상태를 확인하고 **왜 그런지** 보여줍니다.
 
 - 🌐 **웹 앱 (업로드 0바이트, 이 탭에서 실행):** https://cssxray.vercel.app/ko · English: https://cssxray.vercel.app
-- 📦 **CLI:** `npx cssxray ./dist`
+- 📦 **CLI:** `npx --yes github:lovesm0631-glitch/cssxray ./dist` (아직 npm 미발행 — GitHub에서 바로 실행)
 - 🐙 **소스:** https://github.com/lovesm0631-glitch/cssxray
 - 💳 **Pro ($9 한 번):** https://hongsam0.gumroad.com/l/cssxray-pro
 
@@ -49,13 +49,17 @@ https://cssxray.vercel.app/ko 를 열고:
 
 내장 샘플 결과: **93개 규칙 → Verified unused 28 · Review 11 · Used 54 — 7.1 KB → 5.2 KB(−26.6%)**.
 
-### CLI — `npx cssxray`
+### CLI — `npx --yes github:lovesm0631-glitch/cssxray`
+
+CSS X-Ray는 **아직 npm에 발행되지 않았습니다**(`npx cssxray`는 404). 그래서 CLI는 GitHub에서 바로 설치·실행합니다. 첫 실행 때 빌드되며 Node 20+가 필요합니다.
 
 ```bash
-npx cssxray ./dist                        # 로컬 폴더 (임시 서버로 열어 로컬 Chromium에서 분석)
-npx cssxray ./index.html --css style.css  # 파일 + 스타일시트 지정
-npx cssxray http://localhost:3000         # 로컬 URL
+npx --yes github:lovesm0631-glitch/cssxray ./dist                        # 로컬 폴더 (임시 서버로 열어 로컬 Chromium에서 분석)
+npx --yes github:lovesm0631-glitch/cssxray ./index.html --css style.css  # 파일 + 스타일시트 지정
+npx --yes github:lovesm0631-glitch/cssxray http://localhost:3000         # 로컬 URL
 ```
+
+저장소를 직접 받아서 쓰려면 `git clone https://github.com/lovesm0631-glitch/cssxray.git && cd cssxray && npm install` — `lib/`가 로컬에 빌드되고, 그 폴더 안에서 `npx cssxray ./dist`(또는 `node lib/cli/index.js ./dist`)가 동작합니다.
 
 CLI는 내 컴퓨터에서 `playwright-core`로 헤드리스 Chromium을 실행합니다.
 
@@ -129,7 +133,7 @@ jobs:
 | | 무료 | Pro — $9 한 번 |
 | --- | --- | --- |
 | 로컬 브라우저 앱 (업로드 0) | 1페이지 | 페이지 무제한 |
-| CLI `npx cssxray` | 1페이지 | 멀티페이지 크롤 (`--pages`) |
+| CLI `npx --yes github:lovesm0631-glitch/cssxray` | 1페이지 | 멀티페이지 크롤 (`--pages`) |
 | 뷰포트 1920 / 768 / 375 | ✅ | ✅ + 커스텀(CLI) |
 | 상태 탐색 | 브라우저: 네이티브 상태 · CLI: 실제 JS + 호버 | 동일 |
 | 규칙별 판정 + 근거 | ✅ | ✅ |

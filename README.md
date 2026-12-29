@@ -7,7 +7,7 @@ CSS X-Ray opens your page in a real browser, explores three viewports and intera
 > PurgeCSS reads your text and deletes any selector it cannot find. CSS X-Ray renders the page and checks the live DOM, the source, and the states — then shows you why.
 
 - 🌐 **Web app (0 uploads, runs in your tab):** https://cssxray.vercel.app · 한국어: https://cssxray.vercel.app/ko
-- 📦 **CLI:** `npx cssxray ./dist`
+- 📦 **CLI:** `npx --yes github:lovesm0631-glitch/cssxray ./dist` (not on npm yet — runs straight from GitHub)
 - 🐙 **Source:** https://github.com/lovesm0631-glitch/cssxray
 - 💳 **Pro ($9 once):** https://hongsam0.gumroad.com/l/cssxray-pro
 
@@ -49,13 +49,17 @@ Open https://cssxray.vercel.app (or `/ko`), then:
 
 The built-in sample: **93 rules → 28 Verified unused, 11 Review, 54 Used — 7.1 KB → 5.2 KB (−26.6%)**.
 
-### CLI — `npx cssxray`
+### CLI — `npx --yes github:lovesm0631-glitch/cssxray`
+
+CSS X-Ray is **not published on npm yet** (`npx cssxray` will 404), so the CLI is installed straight from GitHub. The first run builds it (Node 20+ required).
 
 ```bash
-npx cssxray ./dist                       # local folder (serves it, opens in local Chromium)
-npx cssxray ./index.html --css style.css # explicit file + stylesheet
-npx cssxray http://localhost:3000        # a local URL
+npx --yes github:lovesm0631-glitch/cssxray ./dist                       # local folder (serves it, opens in local Chromium)
+npx --yes github:lovesm0631-glitch/cssxray ./index.html --css style.css # explicit file + stylesheet
+npx --yes github:lovesm0631-glitch/cssxray http://localhost:3000        # a local URL
 ```
+
+Working on the repo instead? `git clone https://github.com/lovesm0631-glitch/cssxray.git && cd cssxray && npm install` builds `lib/` locally — then `npx cssxray ./dist` (or `node lib/cli/index.js ./dist`) works inside that folder.
 
 The CLI runs headless Chromium through `playwright-core` on your machine:
 
@@ -126,6 +130,8 @@ jobs:
 
 ### Library (Node 20+)
 
+Install from GitHub first (not on npm yet): `npm install github:lovesm0631-glitch/cssxray`
+
 ```js
 import { analyze, collectStyleSelectors, buildProbes, buildCleanedCss } from 'cssxray';
 
@@ -141,7 +147,7 @@ const cleaned = buildCleanedCss(css, result);
 | | Free | Pro — $9 once |
 | --- | --- | --- |
 | Local browser app (0 uploads) | 1 page | unlimited pages |
-| CLI `npx cssxray` | 1 page | multi-page crawl (`--pages`) |
+| CLI `npx --yes github:lovesm0631-glitch/cssxray` | 1 page | multi-page crawl (`--pages`) |
 | Viewports 1920 / 768 / 375 | ✅ | ✅ + custom (CLI) |
 | State exploration | native states in the browser, real JS + hover in the CLI | same |
 | Verdicts + evidence per rule | ✅ | ✅ |
