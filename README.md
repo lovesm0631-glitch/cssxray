@@ -10,6 +10,7 @@ CSS X-Ray opens your page in a real browser, explores three viewports and intera
 - 📦 **CLI:** `npx --yes github:lovesm0631-glitch/cssxray ./dist` (not on npm yet — runs straight from GitHub)
 - 🐙 **Source:** https://github.com/lovesm0631-glitch/cssxray
 - 💳 **Pro ($9 once):** https://hongsam0.gumroad.com/l/cssxray-pro
+- ⌨️ **Sibling tool — keyboard focus:** [Focus X-Ray](https://focusxray.vercel.app) (https://github.com/lovesm0631-glitch/focusxray) — press Tab in a real browser and catch missing focus rings, sticky-header occlusion and 3:1 focus contrast with pixel evidence.
 
 ---
 

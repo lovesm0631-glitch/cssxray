@@ -10,6 +10,7 @@ CSS X-Ray는 웹페이지를 **실제 브라우저로 열어** 3개 뷰포트와
 - 📦 **CLI:** `npx --yes github:lovesm0631-glitch/cssxray ./dist` (아직 npm 미발행 — GitHub에서 바로 실행)
 - 🐙 **소스:** https://github.com/lovesm0631-glitch/cssxray
 - 💳 **Pro ($9 한 번):** https://hongsam0.gumroad.com/l/cssxray-pro
+- ⌨️ **형제 도구 — 키보드 포커스:** [Focus X-Ray](https://focusxray.vercel.app/ko) (https://github.com/lovesm0631-glitch/focusxray) — 실제 브라우저에서 Tab을 눌러 포커스 링 누락·스티키 헤더 가려짐·3:1 포커스 대비를 픽셀 증거로 찾아냅니다.
 
 ---
 
